@@ -430,7 +430,13 @@ func TestFeatures(t *testing.T) {
 	}
 }
 
-// Ensure the test binary has the env set up
+// TestMain sets CLI_KANBAN_DB to a temp directory so tests never touch ~/.cli-kanban.
 func TestMain(m *testing.M) {
+	tmpDir, err := os.MkdirTemp("", "kanban-e2e-*")
+	if err != nil {
+		panic(err)
+	}
+	defer func() { _ = os.RemoveAll(tmpDir) }()
+	_ = os.Setenv("CLI_KANBAN_DB", filepath.Join(tmpDir, "kanban.db"))
 	os.Exit(m.Run())
 }
