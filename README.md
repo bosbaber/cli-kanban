@@ -1,6 +1,27 @@
 # cli-kanban
 
-A CLI kanban board for managing issues, built with Go and SQLite.
+A CLI kanban board for managing issues, built with Go and SQLite. Designed as an agent skill — point your agent at this repo and it knows how to manage tasks.
+
+## Agent Skill
+
+This repo is a ready-to-use skill. The agent entry point is [SKILL.md](SKILL.md) which contains the full command reference, conventions, and workflow examples.
+
+**Install as a skill:**
+```bash
+# Clone into your agent's skills directory
+git clone <this-repo> ~/.openclaw/skills/cli-kanban
+
+# Or symlink it
+ln -s /path/to/cli-kanban ~/.openclaw/skills/cli-kanban
+```
+
+## Quick Start
+
+```bash
+make build          # builds bin/kanban
+./bin/kanban create "Fix the login bug" --priority high
+./bin/kanban list
+```
 
 ## Install
 
@@ -43,6 +64,17 @@ kanban edit fix-the-login-bug --priority critical --due 2026-04-01
 
 # Delete an issue
 kanban delete fix-the-login-bug
+
+# View settings
+kanban settings
+
+# Backup / restore
+kanban backup
+kanban list-backups
+kanban restore 2026-03-24_153000.db
+
+# SQL dump (or JSON with --json)
+kanban dump
 ```
 
 ## Configuration
